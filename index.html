@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Chameleon Camouflage Escape</title>
+    <!-- CSSの読み込み -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Three.js の読み込み (CDN) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+    <!-- ゲームのUI表示 (HUD) -->
+    <div id="hud">
+        <div class="hud-card">⏱️ TIME: <span id="time-left" style="color: #39ff14">60</span>s</div>
+        <div class="hud-card">❤️ HP: <span id="hp-val" style="color: #ff3366">100</span>%</div>
+        <div class="hud-card">🦎 COLOR: <span id="color-name">WHITE</span></div>
+    </div>
+
+    <!-- 警戒度メーター -->
+    <div id="alert-panel">
+        <div class="alert-title" id="alert-label">STABLE</div>
+        <div class="bar-bg">
+            <div class="bar-fill" id="alert-bar"></div>
+        </div>
+    </div>
+
+    <!-- ステータス表示 & 操作ガイド -->
+    <div id="status-indicator">
+        <div class="status-text" id="stealth-status" style="color: #39ff14;">UNVEILED</div>
+        <div class="guide">WASD/矢印キー: 移動 | 中央のサークルで体に色を塗る</div>
+    </div>
+
+    <!-- スタート画面 (オーバーレイ) -->
+    <div id="start-overlay" class="overlay">
+        <h1>CHAMELEON ESCAPE</h1>
+        <p>
+            銃を持ったハンター（鬼）から擬態して生き延びろ！<br><br>
+            中央の光るリングで体にインクを塗り、<br>
+            <strong>「床と同じ色」</strong>のエリアで<strong>「立ち止まる」</strong>と完全に擬態できます。<br>
+            擬態中は、鬼の赤い視界ライトに入っても見つかりません。
+        </p>
+        <button class="btn" onclick="startGame()">ゲーム開始</button>
+    </div>
+
+    <!-- ゲーム終了画面 (オーバーレイ) -->
+    <div id="end-overlay" class="overlay" style="display: none;">
+        <h1 id="end-title">GAME OVER</h1>
+        <p id="end-desc"></p>
+        <button class="btn" onclick="location.reload()">もう一度プレイ</button>
+    </div>
+
+    <!-- 3Dレンダリング用のコンテナ -->
+    <div id="game-container"></div>
+
+    <!-- ゲームロジックJSの読み込み -->
+    <script src="game.js"></script>
+</body>
+</html>
